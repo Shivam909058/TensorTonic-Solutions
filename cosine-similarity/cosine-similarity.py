@@ -2,26 +2,22 @@ import numpy as np
 
 def dot_product(x: list, y: list) -> float:
     """
-    Returns the dot product as a float.
+    Returns the dot product as a Python float.
     """
-    # Write code here
-    a=np.array(x)
-    b=np.array(y)
-    dot_1=np.dot(a,b)
-
-    return dot_1
+    return float(np.dot(x, y))
 
 def cosine_similarity(a: list, b: list) -> float:
     """
     Returns the cosine similarity as a Python float.
     """
-    # Write code here
-    q=np.linalg.norm(a)
-    w= np.linalg.norm(b)
-    if q==0 or w==0:
-        return float(0)
-    else :
-        denom=q*w
-    cosine=(dot_product(a,b)/denom)
-    return cosine
+    # Convert lists to NumPy arrays once to avoid duplicate conversions
+    vec_a = np.asarray(a, dtype=np.float64)
+    vec_b = np.asarray(b, dtype=np.float64)
     
+    norm_a = np.linalg.norm(vec_a)
+    norm_b = np.linalg.norm(vec_b)
+    
+    if norm_a == 0.0 or norm_b == 0.0:
+        return 0.0
+        
+    return float(np.dot(vec_a, vec_b) / (norm_a * norm_b))
